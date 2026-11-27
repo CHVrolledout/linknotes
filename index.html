@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Link Notes: save why you saved</title>
-<meta name="description" content="Save any reel, video or link from any app with a quick voice note of why you saved it. Find it again by app, site, tag or anything you said. Free, no ads, no account, everything stays on your phone.">
+<meta name="description" content="Now in closed testing on Google Play. Save any reel, video or link from any app with a quick voice note of why you saved it. Find it again by app, site, tag or anything you said. Free, no ads, no account, everything stays on your phone.">
 <meta name="theme-color" content="#F2F2F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -52,6 +52,32 @@
   .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
          padding: 17px 22px; border-radius: 99px; font-weight: 600; font-size: 17px; text-decoration: none; border: 0; }
   .btn-soon { background: var(--tint); color: var(--accent); }
+  .btn-accent { background: var(--accent); color: var(--on-accent); }
+  .btn-accent:hover { filter: brightness(1.06); }
+  .btn-line { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn:active { transform: scale(.98); }
+
+  /* "In closed testing" notice: the first thing on the page */
+  .live { display: flex; align-items: center; gap: 10px; text-decoration: none; margin: 6px 0 0;
+          background: var(--tint); color: var(--ink); border-radius: 18px; padding: 12px 14px; font-size: 15px; line-height: 1.35; }
+  .live b { color: var(--accent); }
+  .live .go { margin-left: auto; flex: none; font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #1E9E5A; box-shadow: 0 0 0 4px rgba(30,158,90,.18);
+         animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(30,158,90,.06); } }
+
+  /* Join the test */
+  .join { scroll-margin-top: 16px; box-shadow: 0 0 0 2px var(--accent); }
+  .join .lead2 { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+  .join .step .btn { margin-top: 12px; padding: 14px 18px; font-size: 16px; }
+  .small { font-size: 13.5px; color: var(--muted); margin: 16px 0 0; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+         background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+         border-top: 1px solid var(--line); transition: transform .25s ease; }
+  .bar .wrap { padding: 0; }
+  .bar.hide { transform: translateY(110%); }
+  body { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
   .note { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
 
   img { max-width: 100%; height: auto; }
@@ -115,6 +141,8 @@
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .dot { animation: none; }
+    .bar { transition: none; }
     .reveal { opacity: 1; transform: none; transition: none; }
     summary::after { transition: none; }
   }
@@ -129,13 +157,20 @@
     <span class="pill-tag">Free</span>
   </header>
 
+  <a class="live" href="#join">
+    <span class="dot" aria-hidden="true"></span>
+    <span><b>Out now in closed testing</b> on Google Play. Anyone can join, free.</span>
+    <span class="go">Join →</span>
+  </a>
+
   <main>
     <div class="hero">
       <h1>Save <em>why</em> you saved</h1>
       <p class="lead">Share any reel, video or link to Link Notes and say what it made you think. Next time you find it, the reason is right there with it.</p>
-      <!-- When the app is live, swap this for:
-           <a class="btn btn-accent" href="https://play.google.com/store/apps/details?id=com.onesectolive.linknotes" target="_blank" rel="noopener">Get it on Google Play</a> -->
-      <div class="btn btn-soon">Coming soon to Google Play</div>
+      <!-- At public launch, swap this for:
+           <a class="btn btn-accent" href="https://play.google.com/store/apps/details?id=com.onesectolive.linknotes" target="_blank" rel="noopener">Get it on Google Play</a>
+           and remove the "live" notice, the Join section and the sticky bar -->
+      <a class="btn btn-accent" id="get" href="#join">Join the closed test</a>
       <p class="note">Free · No ads · No account · Android 12 and newer</p>
 
       <div class="fan" aria-hidden="true">
@@ -144,6 +179,23 @@
         <img class="c" src="img/shot1.jpg" width="529" height="1100" alt="">
       </div>
     </div>
+
+    <section id="join">
+      <h2>Join the closed test</h2>
+      <div class="card join">
+        <p class="lead2">Link Notes is ready and on Google Play, in closed testing before the public launch. Joining takes three taps. Use the same Google account as on your Android phone.</p>
+        <div class="step"><div class="num">1</div><div style="flex:1"><h3>Join the testers group</h3>
+          <p>Open the group and tap <b>Join group</b>. That's what lets Google Play show you the app.</p>
+          <a class="btn btn-accent" href="https://groups.google.com/g/link-notes-testing" target="_blank" rel="noopener">Join the testers group</a></div></div>
+        <div class="step"><div class="num">2</div><div style="flex:1"><h3>Become a tester</h3>
+          <p>Open the test page and tap <b>Become a tester</b>.</p>
+          <a class="btn btn-line" href="https://play.google.com/apps/testing/com.onesectolive.linknotes" target="_blank" rel="noopener">Open the test page</a></div></div>
+        <div class="step"><div class="num">3</div><div style="flex:1"><h3>Install from Google Play</h3>
+          <p>Install Link Notes like any other app. If Play says it's not found, wait a few minutes after step 2 and try again.</p>
+          <a class="btn btn-line" href="https://play.google.com/store/apps/details?id=com.onesectolive.linknotes" target="_blank" rel="noopener">Open in Google Play</a></div></div>
+        <p class="small">On a computer? Do steps 1 and 2 here with the Google account from your phone, then install from the Play Store app on your phone. Ideas or problems: <a href="mailto:support.onesectolive@gmail.com">support.onesectolive@gmail.com</a></p>
+      </div>
+    </section>
 
     <section>
       <h2>How it works</h2>
@@ -206,6 +258,10 @@
       <h2>Questions</h2>
       <div class="card faq">
         <details>
+          <summary>Why is it in closed testing?</summary>
+          <p>Google Play asks new apps to be tested by real people for two weeks before the public launch. Joining now gets you the app early, and your feedback shapes it.</p>
+        </details>
+        <details>
           <summary>How do I add Link Notes to my share menu?</summary>
           <p>Tap Share in any app and scroll to Link Notes. Press and hold it and choose Pin, so it stays at the top.</p>
         </details>
@@ -242,7 +298,21 @@
   </footer>
 </div>
 
+<!-- Sticky Join button; hides while the main button or the Join steps are on screen -->
+<div class="bar hide" id="bar"><div class="wrap"><a class="btn btn-accent" href="#join">Join the closed test</a></div></div>
+
 <script>
+  (function () {
+    var bar = document.getElementById('bar');
+    var watch = [document.getElementById('get'), document.getElementById('join')];
+    if (!('IntersectionObserver' in window) || !bar || !watch[0] || !watch[1]) return;
+    var seen = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+      bar.classList.toggle('hide', !!(seen.get || seen.join));
+    }, { threshold: 0.1 });
+    watch.forEach(function (el) { io.observe(el); });
+  })();
   (function () {
     var els = document.querySelectorAll('.reveal');
     els.forEach(function (e) { if (e.getBoundingClientRect().top < window.innerHeight) e.classList.add('in'); });
