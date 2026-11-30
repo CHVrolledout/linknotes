@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Link Notes: signing in</title>
+<script>
+  // Google sends the Link Notes browser extension's sign-in back here, then this page hands it straight to the
+  // extension. The sign-in details travel in the part of the address after "#", which browsers never send to any
+  // server, so this site never sees them. Only the two Link Notes extensions can be forwarded to.
+  (function () {
+    var EXT = {
+      chrome: 'https://gnkngbhdambgmppdcblfplngonnanmlf.chromiumapp.org/',
+      firefox: 'https://88c7386e426d7e48763314a4a09a40eca9885f10.extensions.allizom.org/'
+    };
+    var hash = location.hash || '', state = (new URLSearchParams(hash.slice(1)).get('state') || '');
+    var to = EXT[state.split('.')[0]];
+    if (to) location.replace(to + hash);
+  })();
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px -apple-system,Roboto,sans-serif;background:#F2F2F6;color:#5B5B63}
+@media (prefers-color-scheme:dark){body{background:#000;color:#9B9BA3}}</style>
+</head>
+<body><p>Signing in to Link Notes…</p></body>
+</html>
