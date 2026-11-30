@@ -132,6 +132,7 @@
   details[open] summary::after { transform: translateY(-30%) rotate(225deg); }
   details p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
   .faq { padding: 4px 20px; }
+  .sync p { margin: 0 0 12px; line-height: 1.5; } .sync p:last-child { margin: 0; }
 
   footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 0 28px; }
   footer .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 10px; }
@@ -254,6 +255,17 @@
       </div>
     </section>
 
+    <section id="sync">
+      <h2>Google Drive sync (optional)</h2>
+      <div class="card sync">
+        <p>Turn on sync in Settings and your saves, notes, tags, pictures and voice notes stay the same on your phone and in the Link Notes browser extension.</p>
+        <p><b>What Link Notes asks Google for:</b> one permission only, its own hidden folder in your Google Drive. It can't see or change any of your other Drive files, and the folder doesn't show in your Drive.</p>
+        <p><b>Where your data goes:</b> straight from your device to your own Drive, encrypted. It never passes through us; Link Notes has no server and no account with us.</p>
+        <p><b>Turning it off:</b> Settings › Sync & backup › Google Drive › Turn off sync, or Delete synced data to remove everything Link Notes stored in your Drive. You can also remove access any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+        <p>Details are in the <a href="https://chvrolledout.github.io/Link-Notes-Privacy-Policy/">privacy policy</a>.</p>
+      </div>
+    </section>
+
     <section>
       <h2>Questions</h2>
       <div class="card faq">
@@ -271,7 +283,7 @@
         </details>
         <details>
           <summary>Does it need the internet?</summary>
-          <p>Only to fetch a link's title and picture from that link's own website, the same as opening it in a browser. Your notes are never sent anywhere.</p>
+          <p>Only to fetch a link's title and picture from that link's own website, the same as opening it in a browser, and for Google Drive sync if you turn it on. Without sync, your notes never leave your phone.</p>
         </details>
         <details>
           <summary>How do I move to a new phone?</summary>
