@@ -121,6 +121,14 @@
   .closing { text-align: center; }
   .closing .after { max-width: 34em; margin: 12px auto 0; font-size: 17px; }
   .closing .actions { justify-content: center; }
+  .get .btn { flex: 1 1 0; max-width: 240px; }
+  .status { margin: 14px 0 0; font-size: 14.5px; color: var(--muted); line-height: 1.8; }
+  .status b { font-weight: 600; color: var(--text); }
+  .status a { color: var(--muted); text-decoration: none; }
+  .status a:hover { color: var(--blue); }
+  .status .w { white-space: nowrap; }
+  .status .w:not(:last-child)::after { content: "·"; color: var(--faint); margin: 0 4px 0 8px; }
+  .status .dot { display: inline-block; vertical-align: 1px; margin-right: 8px; }
   .works { margin: 16px 0 0; font-size: 14.5px; color: var(--muted); }
   .works .lbl { color: var(--faint); margin-right: 2px; }
   .works .w { white-space: nowrap; }
@@ -210,7 +218,8 @@
     .nav nav a:not(.nav-hi) { display: none; }
     .block { padding-top: 56px; padding-bottom: 56px; }
     .block.first { padding-top: 100px; }
-    .actions .btn { flex: 1 1 100%; }
+    .actions .btn { flex: 1 1 100%; max-width: none; }
+    .status .w { white-space: normal; }
     .more { grid-template-columns: 1fr; }
     .faq { padding: 2px 18px; }
     .join-box { border-radius: 22px; }
@@ -222,30 +231,31 @@
 <header class="nav">
   <a class="sig" href="https://onesectolive.com/"><span class="sig-name">Hima Varshan</span><span class="sig-brand">Link Notes</span></a>
   <nav aria-label="Sections">
-    <a href="#features">Why it's different</a>
+    <a href="#why">Why it's different</a>
+    <a href="#features">Features</a>
     <a href="#browser">Browser</a>
     <a href="#questions">Questions</a>
     <a class="nav-hi" href="#join">Join the test</a>
   </nav>
 </header>
 
-<main>
+<main id="top">
   <section class="block first">
     <div class="hero">
       <div class="reveal">
-        <div class="app-id"><img src="img/icon.png" alt=""><p class="eyebrow">Link Notes · Android &amp; browser</p></div>
-        <a class="live" href="#join"><span class="dot" aria-hidden="true"></span><span><b>Out now in closed testing</b> on Google Play. Anyone can join.</span></a>
+        <div class="app-id"><img src="img/icon.png" alt=""><p class="eyebrow">Link saver · Free on Android &amp; browser</p></div>
+        <a class="live" href="#join"><span class="dot" aria-hidden="true"></span><span>In closed testing on Google Play. Anyone can join.</span></a>
         <h1>Never forget <em>why</em> you saved a reel.</h1>
         <p class="lead">Share any reel, video or link to Link Notes and say what it made you feel or want to do. Next time you find it, the reason is right there.</p>
-        <div class="feats"><span class="feat">Speak in Telugu, Hindi and more</span><span class="feat">Search inside your voice notes</span><span class="feat">Any app, not just reels</span><span class="feat">Free · no ads · no account</span></div>
+        <div class="feats"><span class="feat">Speak in Telugu, Hindi and more</span><span class="feat">Search inside your voice notes</span><span class="feat">Any app, not just reels</span><span class="feat">Works in Chrome, Brave, Edge, Dia</span></div>
         <!-- At public launch, swap the first button for:
              <a class="btn btn-blue" href="https://play.google.com/store/apps/details?id=com.onesectolive.linknotes" target="_blank" rel="noopener">Get it on Google Play</a>
              and remove the "closed testing" notice and the Join section -->
-        <div class="actions">
-          <a class="btn btn-blue" href="#join">Join the closed test</a>
-          <a class="btn btn-line" href="#features">See why it's different</a>
+        <div class="actions get" id="get">
+          <a class="btn btn-blue" id="get-chrome" href="https://chromewebstore.google.com/detail/link-notes/gnkngbhdambgmppdcblfplngonnanmlf" target="_blank" rel="noopener">Add to Chrome</a>
+          <a class="btn btn-blue" id="get-android" href="#join">Join the test</a>
         </div>
-        <p class="works"><span class="lbl">Works on</span> <span class="w"><b>Android</b></span> <span class="w"><a href="#browser"><b>Chrome, Brave, Edge, Dia</b> &amp; more</a></span> <span class="w soon">Firefox soon</span></p>
+        <p class="fine-print">Free · No ads · No account · Android 12 and newer</p>
       </div>
       <div class="fan" aria-hidden="true">
         <img class="l" src="img/shot2.jpg" width="529" height="1100" alt="">
@@ -255,10 +265,10 @@
     </div>
   </section>
 
-  <section class="block" id="features">
+  <section class="block" id="why">
     <div class="head reveal">
       <p class="eyebrow">Why it's different</p>
-      <h2>Small app, <em>big memory</em></h2>
+      <h2>Four things that make it <em>special</em></h2>
     </div>
     <div class="stories">
       <div class="story reveal">
@@ -303,7 +313,7 @@
         <div class="card"><div class="num">3</div><h3>Install from Google Play</h3><p>Install it like any other app. If Play says it's not found, wait a few minutes after step 2 and try again.</p>
           <a class="btn btn-line" href="https://play.google.com/store/apps/details?id=com.onesectolive.linknotes" target="_blank" rel="noopener">Open in Google Play</a></div>
       </div>
-      <p class="after">On a computer? Do steps 1 and 2 here with the Google account from your phone, then install from the Play Store app on your phone. Ideas or problems: <a href="mailto:support@onesectolive.com">support@onesectolive.com</a></p>
+      <p class="after">On a computer? Do steps 1 and 2 here with the Google account from your phone, then install from the Play Store app on your phone. Ideas or problems? Write to <a href="mailto:support@onesectolive.com">support@onesectolive.com</a></p>
     </div>
   </section>
 
@@ -340,8 +350,8 @@
   </section>
 
   <section class="block">
-    <div class="head reveal">
-      <p class="eyebrow">And more</p>
+    <div class="head reveal" id="features">
+      <p class="eyebrow">Features</p>
       <h2>The <em>little</em> things</h2>
     </div>
     <div class="more">
@@ -385,10 +395,9 @@
   </section>
   <section class="block">
     <div class="join-box closing reveal">
-      <p class="eyebrow">Free on Android and in your browser</p>
-      <h2>Start saving <em>why</em> today</h2>
-      <p class="after">Join the closed test in three taps, and get Link Notes on Google Play before everyone else.</p>
-      <div class="actions"><a class="btn btn-blue" href="#join">Join the closed test</a><a class="btn btn-line" href="https://chromewebstore.google.com/detail/link-notes/gnkngbhdambgmppdcblfplngonnanmlf" target="_blank" rel="noopener">Add to Chrome</a></div>
+      <h2>Try Link Notes</h2>
+      <p class="after">Free in closed testing on Google Play. Anyone can join.</p>
+      <div class="actions"><a class="btn btn-blue" href="#join">Join the test</a><a class="btn btn-blue" href="https://chromewebstore.google.com/detail/link-notes/gnkngbhdambgmppdcblfplngonnanmlf" target="_blank" rel="noopener">Add to Chrome</a></div>
     </div>
   </section>
 </main>
@@ -401,7 +410,7 @@
   </div>
   <p class="motto">Sometimes slow, but always positive.</p>
   <div class="footer-links">
-    <a href="https://onesectolive.com/">More apps</a>
+    <a href="https://onesectolive.com/">All apps</a>
     <a href="https://onesectolive.com/Link-Notes-Privacy-Policy/">Privacy policy</a>
     <a href="mailto:support@onesectolive.com">Contact</a>
   </div>
@@ -411,6 +420,8 @@
 <script>
   (function () {
     document.getElementById('year').textContent = new Date().getFullYear();
+    // On an Android phone, the Android button comes first; elsewhere the browser one
+    if (/Android/i.test(navigator.userAgent)) { var g = document.getElementById('get'); g.insertBefore(document.getElementById('get-android'), g.firstChild); }
     var nav = document.querySelector('.nav');
     var onScroll = function () { nav.classList.toggle('scrolled', scrollY > 10); };
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
