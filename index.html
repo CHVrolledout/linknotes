@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Link Notes: save why you saved</title>
-<meta name="description" content="Now in closed testing on Google Play. Save any reel, video or link from any app with a quick voice note of why you saved it. Find it again by app, site, tag or anything you said. Free, no ads, no account.">
+<meta name="description" content="On Android (closed testing on Google Play) and in Chrome, Brave, Edge and other browsers. Save any reel, video or link from any app with a quick voice note of why you saved it. Find it again by app, site, tag or anything you said. Free, no ads, no account.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -121,6 +121,22 @@
   .closing { text-align: center; }
   .closing .after { max-width: 34em; margin: 12px auto 0; font-size: 17px; }
   .closing .actions { justify-content: center; }
+  .works { margin: 16px 0 0; font-size: 14.5px; color: var(--muted); }
+  .works .lbl { color: var(--faint); margin-right: 2px; }
+  .works .w { white-space: nowrap; }
+  .works .w:not(:last-child)::after { content: "·"; color: var(--faint); margin: 0 4px 0 8px; }
+  .works b { font-weight: 600; color: var(--text); }
+  .works a { text-decoration: none; }
+  .works a:hover b { color: var(--blue); }
+  .works .soon { color: var(--faint); }
+  .browser { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: start; }
+  .browser .pic img { width: 100%; border-radius: 18px; box-shadow: 0 0 0 1px var(--line), 0 26px 50px -30px rgba(15,27,51,.35); }
+  .where { display: grid; gap: 12px; }
+  .where .card { padding: 18px 20px; }
+  .where .eyebrow { font-size: 11.5px; margin-bottom: 4px; }
+  .where h3 { margin: 0 0 4px; font-size: 21px; }
+  .where .btn { margin-top: 12px; padding: 11px 20px; font-size: 15px; }
+  .soon-card { background: var(--soft); border-style: dashed; }
   .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 
   /* Stories */
@@ -181,6 +197,7 @@
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; gap: 28px; }
     .fan { max-width: 520px; width: 100%; margin: 8px auto 0; height: clamp(340px, 98vw, 520px); }
+    .browser { grid-template-columns: 1fr; }
     .steps, .three, .sync { grid-template-columns: 1fr; }
     .more { grid-template-columns: 1fr 1fr; }
     .story { grid-template-columns: 1fr; gap: 22px; }
@@ -203,10 +220,10 @@
 </head>
 <body>
 <header class="nav">
-  <a class="sig" href="https://onesectolive.com/"><span class="sig-name">Hima Varshan</span><span class="sig-brand">onesectolive</span></a>
+  <a class="sig" href="https://onesectolive.com/"><span class="sig-name">Hima Varshan</span><span class="sig-brand">Link Notes</span></a>
   <nav aria-label="Sections">
     <a href="#features">Why it's different</a>
-    <a href="#how">How it works</a>
+    <a href="#browser">Browser</a>
     <a href="#questions">Questions</a>
     <a class="nav-hi" href="#join">Join the test</a>
   </nav>
@@ -216,7 +233,7 @@
   <section class="block first">
     <div class="hero">
       <div class="reveal">
-        <div class="app-id"><img src="img/icon.png" alt=""><p class="eyebrow">Link Notes · free Android app</p></div>
+        <div class="app-id"><img src="img/icon.png" alt=""><p class="eyebrow">Link Notes · Android &amp; browser</p></div>
         <a class="live" href="#join"><span class="dot" aria-hidden="true"></span><span><b>Out now in closed testing</b> on Google Play. Anyone can join.</span></a>
         <h1>Never forget <em>why</em> you saved a reel.</h1>
         <p class="lead">Share any reel, video or link to Link Notes and say what it made you feel or want to do. Next time you find it, the reason is right there.</p>
@@ -228,7 +245,7 @@
           <a class="btn btn-blue" href="#join">Join the closed test</a>
           <a class="btn btn-line" href="#features">See why it's different</a>
         </div>
-        <p class="fine-print">Android 12 and newer</p>
+        <p class="works"><span class="lbl">Works on</span> <span class="w"><b>Android</b></span> <span class="w"><a href="#browser"><b>Chrome, Brave, Edge, Dia</b> &amp; more</a></span> <span class="w soon">Firefox soon</span></p>
       </div>
       <div class="fan" aria-hidden="true">
         <img class="l" src="img/shot2.jpg" width="529" height="1100" alt="">
@@ -290,6 +307,26 @@
     </div>
   </section>
 
+  <section class="block" id="browser">
+    <div class="head reveal">
+      <p class="eyebrow">Browser extension</p>
+      <h2>On your phone <em>and</em> your browser</h2>
+      <p>Save pages from your computer too. Turn on Google Drive sync and the same saves, notes and voice notes are on both.</p>
+    </div>
+    <div class="browser">
+      <div class="pic reveal"><img src="img/ext1.jpg" width="1280" height="800" alt="Link Notes in the browser: saved pages with their pictures, notes and tags" loading="lazy"></div>
+      <div class="where reveal">
+        <div class="card"><p class="eyebrow">Live now</p><h3>Chrome Web Store</h3>
+          <p>One install for Chrome, Brave, Edge, Dia, Arc, Opera and Vivaldi.</p>
+          <a class="btn btn-blue" href="https://chromewebstore.google.com/detail/link-notes/gnkngbhdambgmppdcblfplngonnanmlf" target="_blank" rel="noopener">Add to Chrome</a></div>
+        <div class="card"><p class="eyebrow">Android</p><h3>Google Play</h3>
+          <p>Closed testing now, public launch soon.</p>
+          <a class="btn btn-line" href="#join">Join the test</a></div>
+        <div class="card soon-card"><p class="eyebrow">Coming soon</p><h3>Firefox</h3><p>In review at Firefox Add-ons.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="how">
     <div class="head reveal">
       <p class="eyebrow">How it works</p>
@@ -341,16 +378,17 @@
       <details><summary>Why does it ask for the microphone?</summary><p>Only for voice typing and voice notes, and only when you tap the mic. Voice typing uses your phone's own speech service.</p></details>
       <details><summary>Does it need the internet?</summary><p>Only to fetch a link's title and picture from that link's own website, the same as opening it in a browser, and for Google Drive sync if you turn it on. Without sync, your notes never leave your phone.</p></details>
       <details><summary>How do I move to a new phone?</summary><p>Settings › Backup › Export saves one file with your links, notes, voice notes and pictures. Open it in Link Notes on the new phone.</p></details>
+      <details><summary>Is there a version for my computer?</summary><p>Yes. The Link Notes browser extension is on the <a href="https://chromewebstore.google.com/detail/link-notes/gnkngbhdambgmppdcblfplngonnanmlf" target="_blank" rel="noopener">Chrome Web Store</a> and works in Chrome, Brave, Edge, Dia, Arc, Opera and Vivaldi. Firefox is coming soon. Turn on Google Drive sync on both to keep them in step.</p></details>
       <details><summary>Is it really free?</summary><p>Yes. No ads, no in-app purchases, no subscription, no account.</p></details>
       <details><summary>How do I send feedback?</summary><p>Email <a href="mailto:support@onesectolive.com">support@onesectolive.com</a>. Every message is read.</p></details>
     </div>
   </section>
   <section class="block">
     <div class="join-box closing reveal">
-      <p class="eyebrow">Free on Android</p>
+      <p class="eyebrow">Free on Android and in your browser</p>
       <h2>Start saving <em>why</em> today</h2>
       <p class="after">Join the closed test in three taps, and get Link Notes on Google Play before everyone else.</p>
-      <div class="actions"><a class="btn btn-blue" href="#join">Join the closed test</a></div>
+      <div class="actions"><a class="btn btn-blue" href="#join">Join the closed test</a><a class="btn btn-line" href="https://chromewebstore.google.com/detail/link-notes/gnkngbhdambgmppdcblfplngonnanmlf" target="_blank" rel="noopener">Add to Chrome</a></div>
     </div>
   </section>
 </main>
